@@ -1,0 +1,33 @@
+// atto-deploy: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model; this file mirrors the same rules in Atto. The Atto
+// backend for this repo has not been verified yet, so every case here is
+// NOT_EXECUTED until a backend lands and this file actually runs. Skipped
+// cases never count as passing.
+use namespace deploy;
+
+// Positive: a signed manifest verifies. The signature is a content
+// address — any content change yields a different digest and the old
+// signature no longer matches.
+pub fnc manifest_verifies(int signature_ok, int gates_pass) -> bool {
+  return signature_ok == 1 && gates_pass == 1;
+}
+
+// Negative: gates reject incompatible backend, ABI, schema and
+// capabilities. One rejection stops the rollout.
+pub fnc gates_pass(int backend_ok, int abi_ok, int schema_ok, int caps_ok) -> bool {
+  return backend_ok == 1 && abi_ok == 1 && schema_ok == 1 && caps_ok == 1;
+}
+
+// Negative: a staged rollout halts at the first incompatible node —
+// it never skips ahead.
+pub fnc rollout_advances(int node_compatible) -> bool {
+  return node_compatible == 1;
+}
+
+// Positive: rollback is promised only where migration is compatible.
+pub fnc rollback_promised(int migration_compatible) -> bool {
+  return migration_compatible == 1;
+}
